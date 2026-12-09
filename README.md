@@ -24,11 +24,15 @@ Anansi captures X bookmarks, Reddit saves, GitHub stars, TikTok favorites, and w
 ## Sponsors
 
 <a href="https://github.com/sponsors/jojomensah89">
-  <img src="./docs/assets/sponsor-placeholders.svg" width="900" height="300" alt="Six available sponsor slots in a three-column, two-row grid. Sponsor Anansi on GitHub." />
+  <img src="./docs/assets/sponsor-placeholders.svg" width="900" height="300" alt="Sponsor slots grid: DataMonster, Tuck and four available sponsor slots. Sponsor Anansi on GitHub." />
 </a>
 
 <p align="center">
   <a href="https://github.com/sponsors/jojomensah89"><img src="https://img.shields.io/badge/Become_a_sponsor-%2419%2Fmonth-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Become a sponsor - $19/month" /></a>
+</p>
+
+<p align="center">
+  <a href="https://datamonster.dev/?ref=anansi-readme">DataMonster</a> · <a href="https://tuck.jojomensah.com/?ref=anansi-readme">Tuck</a>
 </p>
 
 ## ✨ What Anansi does
