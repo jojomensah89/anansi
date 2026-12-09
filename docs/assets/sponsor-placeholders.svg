@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
-<title id="title">Six available Anansi sponsor slots</title>
-<desc id="desc">A three-column, two-row grid of dashed boxes, each labelled Your logo here and Sponsor slot available.</desc>
-<style>rect{fill:none;stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 4}text{fill:#344252;font-family:Arial,Helvetica,sans-serif;text-anchor:middle}.name{font-size:18px;font-weight:600}.detail{font-size:14px}@media(prefers-color-scheme:dark){rect{stroke:#59636e}text{fill:#c4cbd4}}</style>
-<rect x="1" y="1" width="286" height="142" rx="10"/>
-<text class="name" x="144" y="65">Your logo here</text>
-<text class="detail" x="144" y="92">Sponsor slot available</text>
+<title id="title">Anansi sponsor slots</title>
+<desc id="desc">A three-column, two-row grid showing DataMonster in the first slot and five open sponsor slots labelled Your logo here and Sponsor slot available.</desc>
+<style>rect{fill:none;stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 4}.taken{fill:#ffffff;stroke:#cbd5e1;stroke-dasharray:none}text{fill:#344252;font-family:Arial,Helvetica,sans-serif;text-anchor:middle}.name{font-size:18px;font-weight:600}.taken-name{fill:#0f172a;font-size:18px;font-weight:600}.detail{font-size:14px}@media(prefers-color-scheme:dark){rect{stroke:#59636e}.taken{fill:#12161a;stroke:#343e48}text{fill:#c4cbd4}.taken-name{fill:#e6ebef}}</style>
+<rect class="taken" x="1" y="1" width="286" height="142" rx="10"/>
+<svg x="126" y="22" width="36" height="36" viewBox="923.2 231.2 217.6 217.6">
+  <path fill="#1F54F0" fill-rule="evenodd" d="M 1018,265 Q 1024,255 1030,265 L 1052.5,312.5 C 1080,317 1100,329 1108.5,356 C 1118,382 1117,403 1097,415.5 H 978 C 961,415.5 956.5,402 956.5,381 C 956.5,359 964,342 977,325 Z M 990.5,354 Q 990.5,340 1004.5,340 Q 1018.5,340 1018.5,354 V 367.5 Q 1018.5,381.5 1004.5,381.5 Q 990.5,381.5 990.5,367.5 Z M 1038.5,349 Q 1038.5,336.5 1054,336.5 Q 1070,336.5 1070,350 V 363 Q 1070,374.5 1055.5,374.5 Q 1038.5,374.5 1038.5,363 Z"/>
+</svg>
+<text class="taken-name" x="144" y="84">DataMonster</text>
+<text class="detail" x="144" y="110">Know where your users are coming from</text>
 <rect x="307" y="1" width="286" height="142" rx="10"/>
 <text class="name" x="450" y="65">Your logo here</text>
 <text class="detail" x="450" y="92">Sponsor slot available</text>
