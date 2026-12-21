@@ -1,0 +1,49 @@
+---
+title: "Privacy & Security"
+description: "Permission boundaries, data ownership, API overview, and security reporting."
+---
+
+Anansi is built so your saved library stays inside your own Cloudflare account and your browser extension operates with bounded access.
+
+## Privacy by design
+
+- **No `<all_urls>` permission**
+- **No `cookies` permission**
+- **No GitHub OAuth or PAT** for extension capture
+- **Session-based capture**: GitHub and Reddit rely on browser-managed session cookies; X uses signed-in page scripts. X history import reads the `ct0` CSRF cookie via `document.cookie` on X's page to send `x-csrf-token` back to X (without requiring the browser's `cookies` permission). Cookie values are never uploaded to Anansi.
+- **Validated ingest**: Raw payloads are bounded and validated before server-side parsing, and extension traffic uses bearer authentication (per-browser capture keys). Ingest is closed when no secret is configured.
+- **Optional Chrome bookmarks**: Bookmark access is requested only when mirroring is enabled.
+- **Your storage**: Library data lives in D1 and R2 inside your Cloudflare account. Never commit secrets, database files, raw captures, or media.
+
+## JSON API overview
+
+All endpoints are served from the same Worker origin:
+
+```text
+GET        /api/stats
+GET        /api/items
+GET        /api/items/:id
+GET        /api/search?q=...
+GET        /api/recent
+GET        /api/authors?handle=...
+GET        /api/creators
+GET        /api/sources
+GET/PATCH  /api/ai
+POST       /api/ingest
+POST       /api/extension/heartbeat
+GET        /api/extension/config
+GET/POST   /api/shelves
+GET        /api/tags
+GET        /api/export
+POST       /api/restore/*
+```
+
+## Contributing & reporting vulnerabilities
+
+- Read [CONTRIBUTING.md](https://github.com/jojomensah89/anansi/blob/main/CONTRIBUTING.md) before opening a pull request, and scrub any captured fixtures before committing.
+- Report security vulnerabilities privately per [SECURITY.md](https://github.com/jojomensah89/anansi/blob/main/SECURITY.md).
+- Follow the [Code of Conduct](https://github.com/jojomensah89/anansi/blob/main/CODE_OF_CONDUCT.md).
+
+## License
+
+MIT © 2026 Jojo Mensah. The Anansi name and logo are trademarks and are not covered by the MIT license.

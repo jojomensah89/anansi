@@ -1,0 +1,33 @@
+---
+title: "Supported Sources"
+description: "Capture methods, sync behavior, and current status for each supported source."
+---
+
+Anansi supports five visible sources plus optional Chrome bookmark mirroring. X, Reddit, GitHub, and TikTok each have a capture toggle in the extension popup. Web pages and bookmarks have no toggle and are always captured. Chrome bookmark mirroring has its own switch in the popup's **Options** tab. Disabling a platform source does not delete its saved history.
+
+| Source | Capture method | Status |
+| --- | --- | --- |
+| **X bookmarks** | History import + live saves (page tab) | Supported |
+| **Reddit saves** | History import + live saves (signed-in session) | Supported |
+| **GitHub stars** | Full import + live star/unstar events (signed-in session) | Supported |
+| **Web pages & bookmarks** | Save pages, selections, and Chrome bookmarks | Supported |
+| **Chrome bookmarks** | Optional mirroring into Web items | Supported |
+| **TikTok favorites** | Signed-in browser import (focused window scroll) | Browser capture restored; authenticated acceptance pending |
+
+## How imports work
+
+- **GitHub and Reddit** imports use the signed-in browser session without opening tabs.
+- **X** uses a page tab to capture bookmarks.
+- **TikTok** is opt-in, opens a focused window to scroll the rendered Favorites list, keeps Favorites separate from Likes, and does not store video files.
+- **GitHub unstarring** hides an item from the current-stars view without deleting its history; re-starring restores it.
+
+## Sync behavior
+
+- Opening the library requests an on-demand sync.
+- The extension checks your server every two minutes for sync requests from other devices.
+- Recent checks are skipped for five minutes unless you click **Sync now**.
+- There is no daily platform catch-up timer.
+- Public GitHub stars can also be checked by the Worker after you enter a username; private stars require the browser extension.
+- Browser sync requires a running desktop browser with signed-in provider sessions. After a large gap, bounded catch-up may require a full import.
+
+Source capabilities are defined centrally in `packages/sources/src/capabilities.ts`. Note that signed-in side-by-side provider acceptance remains an owner-run gate documented in `release/side-by-side-test.md`.

@@ -1,0 +1,69 @@
+{
+	"$schema": "https://mintlify.com/docs.json",
+	"theme": "mint",
+	"version": 2,
+	"name": "Anansi",
+	"colors": {
+		"primary": "#353e49",
+		"light": "#c4cbd4",
+		"dark": "#222b35"
+	},
+	"navbar": {
+		"links": [
+			{
+				"label": "GitHub",
+				"href": "https://github.com/jojomensah89/anansi"
+			},
+			{
+				"label": "Website",
+				"href": "https://anansi.jojomensah.com"
+			}
+		]
+	},
+	"footer": {
+		"links": [
+			{
+				"header": "Project",
+				"items": [
+					{
+						"label": "GitHub Repository",
+						"href": "https://github.com/jojomensah89/anansi"
+					},
+					{
+						"label": "Report a Bug",
+						"href": "https://github.com/jojomensah89/anansi/issues/new?template=bug_report.yml"
+					},
+					{
+						"label": "License (MIT)",
+						"href": "https://github.com/jojomensah89/anansi/blob/main/LICENSE"
+					}
+				]
+			},
+			{
+				"header": "Community",
+				"items": [
+					{
+						"label": "GitHub Sponsors",
+						"href": "https://github.com/sponsors/jojomensah89"
+					},
+					{
+						"label": "X (@jojomensah89)",
+						"href": "https://x.com/jojomensah89"
+					}
+				]
+			}
+		]
+	},
+	"navigation": {
+		"groups": [
+			{
+				"group": "Getting Started",
+				"pages": ["index", "quickstart", "cloudflare-deploy"]
+			},
+			{
+				"group": "Reference",
+				"pages": ["supported-sources", "mcp", "privacy"]
+			}
+		]
+	}
+}
