@@ -10,7 +10,7 @@ Anansi is built so your saved library stays inside your own Cloudflare account a
 - **No `<all_urls>` permission**
 - **No `cookies` permission**
 - **No GitHub OAuth or PAT** for extension capture
-- **Session-based capture**: GitHub and Reddit rely on browser-managed session cookies; X uses signed-in page scripts. Cookie values are never read or uploaded.
+- **Session-based capture**: GitHub and Reddit rely on browser-managed session cookies; X uses signed-in page scripts. X history import reads the `ct0` CSRF cookie via `document.cookie` on X's page to send `x-csrf-token` back to X (without requiring the browser's `cookies` permission). Cookie values are never uploaded to Anansi.
 - **Validated ingest**: Raw payloads are bounded and validated before server-side parsing, and extension traffic uses bearer authentication (per-browser capture keys). Ingest is closed when no secret is configured.
 - **Optional Chrome bookmarks**: Bookmark access is requested only when mirroring is enabled.
 - **Your storage**: Library data lives in D1 and R2 inside your Cloudflare account. Never commit secrets, database files, raw captures, or media.

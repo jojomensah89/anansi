@@ -23,7 +23,7 @@
 	"footer": {
 		"links": [
 			{
-				"heading": "Project",
+				"header": "Project",
 				"items": [
 					{
 						"label": "GitHub Repository",
@@ -40,7 +40,7 @@
 				]
 			},
 			{
-				"heading": "Community",
+				"header": "Community",
 				"items": [
 					{
 						"label": "GitHub Sponsors",

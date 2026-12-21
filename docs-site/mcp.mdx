@@ -47,7 +47,7 @@ claude mcp add --transport http anansi http://127.0.0.1:8787/mcp \
   --header "Authorization: Bearer <YOUR_NAMED_API_KEY>"
 ```
 
-### Cursor / Windsurf / Codex
+### Cursor / Windsurf
 
 ```json
 {
@@ -60,6 +60,16 @@ claude mcp add --transport http anansi http://127.0.0.1:8787/mcp \
     }
   }
 }
+```
+
+### Codex
+
+Add this table to `~/.codex/config.toml`, then export `ANANSI_API_KEY` in the shell that starts Codex:
+
+```toml
+[mcp_servers.anansi]
+url = "http://127.0.0.1:8787/mcp"
+bearer_token_env_var = "ANANSI_API_KEY"
 ```
 
 Replace `http://127.0.0.1:8787/mcp` with your hosted Worker URL (`https://<worker>.workers.dev/mcp`) when connecting to a Cloudflare deployment.
