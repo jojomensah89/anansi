@@ -1,0 +1,57 @@
+---
+title: "Introduction"
+description: "Open-source, self-hosted web memory you control, for people and AI agents."
+---
+
+Anansi captures X bookmarks, Reddit saves, GitHub stars, TikTok favorites, and web pages or Chrome bookmarks from the browser sessions you already use. It stores them in a searchable library you control on Cloudflare and lets compatible AI agents query those saved references over MCP.
+
+Anansi is free and MIT-licensed.
+
+## What Anansi does
+
+- **Captures supported saves** — X bookmarks, Reddit saves, GitHub stars, TikTok favorites, and web pages
+- **Mirrors Chrome bookmarks** — optional Chrome bookmark capture stored as Web items
+- **Searches the library** — saved text, authors, sources, tags, and recency, with optional semantic search
+- **Stays under your control** — self-hosted on your own Cloudflare account (D1, R2, optional Workers AI and Vectorize)
+- **Organizes with shelves and topics** — shelves hold hand-picked saves, filter rules, or both; optional AI tagging assigns editable topics
+- **Exposes saved references to agents** — 9 read MCP tools and 4 optional write tools, with no delete tool
+- **Signs in with passkeys** — add passkeys in Settings; `ANANSI_SECRET` stays as the recovery key
+- **Exports your data** — one JSON file, restorable into an empty library
+- **Recovers from interruptions** — queued capture, retry, and resumable imports survive restarts and rate limits
+- **Uses bounded access** — explicit capture, bearer-auth ingest, no `<all_urls>`, no `cookies` permission, and no GitHub OAuth or PAT
+
+## How it works
+
+1. **Browser extension** (`apps/extension`) captures supported saves from your signed-in browser session and queues them locally.
+2. **Web Worker** (`apps/web`) validates and parses payloads at `POST /api/ingest` using per-browser capture keys.
+3. **Storage & search** (`packages/db`) writes canonical records to Cloudflare D1, accepted images to R2, and optional chunks/vectors to Workers AI and Vectorize.
+4. **Access** serves the web library at `/`, the JSON API under `/api/*`, and Streamable HTTP MCP at `/mcp` (`packages/mcp`).
+
+## Project structure
+
+```text
+apps/extension/    WXT React MV3 extension and platform content scripts
+apps/web/          TanStack Start UI, JSON API, Streamable HTTP MCP route, Worker entrypoint
+packages/db/       D1/SQLite schema, migrations, search, and item operations
+packages/mcp/      Transport-independent MCP server and tool definitions
+packages/sources/  Shared capture contracts and source parsers
+packages/ui/       Shared UI components and styles
+wrangler.jsonc     Cloudflare Worker bindings and deployment configuration
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Run Anansi locally and load the browser extension.
+  </Card>
+  <Card title="Cloudflare Deploy" icon="cloud" href="/cloudflare-deploy">
+    Self-host your library on your own Cloudflare account.
+  </Card>
+  <Card title="Supported Sources" icon="bookmark" href="/supported-sources">
+    See how capture and imports work for each platform.
+  </Card>
+  <Card title="MCP Reference" icon="brain" href="/mcp">
+    Connect Claude Code, Cursor, Windsurf, or Codex.
+  </Card>
+</CardGroup>

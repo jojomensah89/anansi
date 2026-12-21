@@ -1,0 +1,65 @@
+---
+title: "MCP Reference"
+description: "Connect AI agents to your Anansi library over Streamable HTTP MCP."
+---
+
+Anansi exposes a Streamable HTTP Model Context Protocol (MCP) server at your deployment's `/mcp` endpoint.
+
+Use **OAuth sign-in** for compatible apps, or a **named, revocable API key** for CLI tools and scripts. Connected clients are read-only by default. You can grant write access per client in **Connected clients**; revocation and permission changes apply on the next request.
+
+## Tools
+
+### Read tools (enabled by default)
+
+| Tool | Purpose |
+| --- | --- |
+| `search_saved` | Search saved items with ranked excerpts and source URLs |
+| `get_saved` | Fetch one item with text, links, media, and thread context |
+| `get_saved_many` | Fetch a bounded shortlist of items in requested order |
+| `list_saved` | Browse saved items with filters and a cursor |
+| `list_recent_saves` | Return the newest saved items |
+| `list_author_saves` | Return items from one author |
+| `list_tags` | Return the visible tag vocabulary and usage counts |
+| `library_stats` | Return visible library and media statistics |
+| `list_shelves` | Return shelves with save counts; pass a shelf ID to `list_saved` or `search_saved` |
+
+The optional `source` filter accepts `x`, `reddit`, `github`, `web`, and `tiktok`.
+
+### Optional write tools
+
+Write-enabled clients also receive:
+
+- `add_tag`
+- `remove_tag`
+- `set_note`
+- `save_link`
+
+That makes **13 tools total** (9 read-only by default). **No delete tool exists.**
+
+Agent searches request Reddit and GitHub sync by default; X and TikTok require a separate owner opt-in. Hybrid search uses semantic vectors when enabled and falls back to keyword search when AI is off, unavailable, or at its monthly credit cap.
+
+## Connecting your agent
+
+### Claude Code
+
+```bash
+claude mcp add --transport http anansi http://127.0.0.1:8787/mcp \
+  --header "Authorization: Bearer <YOUR_NAMED_API_KEY>"
+```
+
+### Cursor / Windsurf / Codex
+
+```json
+{
+  "mcpServers": {
+    "anansi": {
+      "url": "http://127.0.0.1:8787/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_NAMED_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+Replace `http://127.0.0.1:8787/mcp` with your hosted Worker URL (`https://<worker>.workers.dev/mcp`) when connecting to a Cloudflare deployment.

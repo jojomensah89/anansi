@@ -1,0 +1,56 @@
+---
+title: "Cloudflare Deploy"
+description: "One-click self-hosting on Cloudflare Workers, D1, R2, Workers AI, and Vectorize."
+---
+
+Anansi is designed to run in your own Cloudflare account. The root build targets the web Worker; the browser extension remains a separate local build.
+
+## One-click deploy
+
+Use the **Deploy to Cloudflare** button in the [Anansi README](https://github.com/jojomensah89/anansi#readme). Cloudflare copies the public repository into your account, provisions the resources declared in `wrangler.jsonc`, and builds and deploys with Workers Builds.
+
+In the deploy form:
+
+- Keep the **repository root** and default resource names (the Worker build uses shared Bun workspace packages).
+- Set **`ANANSI_SECRET`** (generate with `openssl rand -hex 32`).
+- Set Vectorize **dimensions** to `384` and **metric** to `cosine` (Wrangler cannot encode these index creation settings).
+- Accept the detected `bun run build` and `bun run deploy` commands. Workers Builds honors `packageManager: bun@1.4.2` automatically.
+
+D1 and R2 are provisioned automatically. Both AI features start **off**; if AI bindings are missing, capture, keyword search, export, and restore continue to work.
+
+<Warning>
+D1 migration files in `packages/db/drizzle` are the canonical schema history. Never use `db:push` — the FTS5 virtual table and triggers require the SQL migration path.
+</Warning>
+
+## Post-deploy setup
+
+After deployment returns `https://<worker>.workers.dev`:
+
+1. Open the URL, sign in with `ANANSI_SECRET`, and add a passkey in **Settings → Security**. (For local passkey testing, use `localhost` instead of `127.0.0.1`.)
+2. Build and load the extension unpacked as shown in the [Quickstart](/quickstart).
+3. In the signed-in library, use **Connect extension**, grant the exact origin in the popup, and paste the single-use code. (Pasting a capture key remains a fallback.)
+4. Sign into each provider (X, GitHub, Reddit, TikTok) in the same browser profile before its first import.
+5. Open the MCP setup page to connect an OAuth app or create a named API key.
+
+## AI tagging & semantic search
+
+Both features are off by default and can be toggled in **Settings → AI** (`/settings/ai`):
+
+- **Automatic tagging** uses `@cf/cloudflare/clef-flash` to assign concise, editable topic tags to captured saves.
+- **Semantic search** uses `@cf/baai/bge-small-en-v1.5` and Cloudflare Vectorize alongside BM25 keyword search.
+
+Before the first backfill, Anansi shows the item and chunk counts and asks you to confirm. You can pause indexing at any time, or disable semantic search to remove hosted chunk text from D1 and queue Vectorize vectors for deletion.
+
+Long captures are split at paragraph and sentence boundaries into chunks of up to 1,800 characters with 180 characters of overlap. Hosted indexing and query embeddings share a default per-library monthly cap of 10,000 app credits (1 credit per started 1,000 characters embedded). At the cap, captures still save and searches fall back to keyword results.
+
+## Manual deploy
+
+After configuring the required resources and secrets in your Cloudflare account:
+
+```bash
+bun run cf-typegen
+bun run build
+bun run deploy
+```
+
+`bun run deploy` applies pending remote D1 migrations before publishing the Worker output created by `bun run build`.
